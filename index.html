@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gadget Mama — premium futuristic affiliate ecommerce landing page for viral smart gadgets, hot deals, and trusted product discovery." />
+  <meta name="theme-color" content="#050505" />
+  <title>Gadget Mama | Futuristic Gadget Deals</title>
+  <style>
+    :root{
+      --bg:#050505;
+      --bg2:#0a0a0a;
+      --panel:rgba(255,255,255,.05);
+      --panel2:rgba(255,255,255,.08);
+      --line:rgba(255,43,43,.18);
+      --line2:rgba(255,255,255,.08);
+      --text:#f4f4f4;
+      --muted:#a8a8a8;
+      --red:#ff2b2b;
+      --red2:#ff4d4d;
+      --red3:#7d1111;
+      --shadow:0 20px 60px rgba(0,0,0,.6);
+      --radius:24px;
+      --radius2:18px;
+      --max:1280px;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:var(--font);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255,43,43,.14), transparent 20%),
+        radial-gradient(circle at 80% 0%, rgba(255,43,43,.09), transparent 22%),
+        radial-gradient(circle at 50% 30%, rgba(255,43,43,.05), transparent 28%),
+        linear-gradient(180deg,var(--bg),var(--bg2));
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    button,input{font:inherit}
+    .container{max-width:var(--max);margin:0 auto;padding:0 18px}
+    .glass{
+      background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.09);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+    }
+    .topbar{
+      position:sticky;top:0;z-index:60;
+      padding:10px 0;
+      background:linear-gradient(180deg, rgba(5,5,5,.95), rgba(5,5,5,.75));
+      border-bottom:1px solid rgba(255,255,255,.05);
+    }
+    .topbar .inner{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      border-radius:999px;padding:10px 16px;
+    }
+    .pulse{
+      position:relative;
+    }
+    .pulse::after{
+      content:"";position:absolute;inset:-6px;border-radius:inherit;
+      border:1px solid rgba(255,43,43,.22);animation:pulse 2s infinite;
+    }
+    @keyframes pulse{0%{transform:scale(.98);opacity:.9}70%{transform:scale(1.06);opacity:0}100%{opacity:0}}
+    .btn{
+      border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:14px 20px;border-radius:999px;color:#fff;
+      background:linear-gradient(135deg,var(--red),#b40012 70%);
+      box-shadow:0 10px 30px rgba(255,43,43,.25), inset 0 1px 0 rgba(255,255,255,.22);
+      transition:.28s ease; position:relative; overflow:hidden;
+    }
+    .btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 40px rgba(255,43,43,.35)}
+    .btn.secondary{
+      background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);
+      box-shadow:none;
+    }
+    .btn.secondary:hover{border-color:rgba(255,43,43,.35);box-shadow:0 0 0 1px rgba(255,43,43,.18), 0 10px 30px rgba(255,43,43,.12)}
+    .navwrap{position:sticky;top:54px;z-index:55;padding:10px 0}
+    nav{
+      border-radius:28px;padding:14px 18px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;
+    }
+    .logo{
+      display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+      transition:.25s ease;
+    }
+    .logo:hover{filter:drop-shadow(0 0 12px rgba(255,43,43,.4))}
+    .mark{
+      width:38px;height:38px;border-radius:12px;background:
+      radial-gradient(circle at 30% 30%, #ff8a8a, #ff2b2b 45%, #4b0000 100%);
+      box-shadow:0 0 28px rgba(255,43,43,.45), inset 0 1px 0 rgba(255,255,255,.35);
+      display:grid;place-items:center;font-size:18px;
+    }
+    .navlinks{display:flex;justify-content:center;gap:26px;flex-wrap:wrap}
+    .navlinks a,.dropbtn{
+      color:#e8e8e8;font-size:14px;opacity:.9;padding:10px 4px;position:relative;border:0;background:transparent;cursor:pointer;
+    }
+    .navlinks a::after,.dropbtn::after{
+      content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:linear-gradient(90deg,var(--red),transparent);
+      transition:.25s ease;
+    }
+    .navlinks a:hover::after,.dropbtn:hover::after,.navlinks a.active::after{width:100%}
+    .righttools{display:flex;align-items:center;gap:12px}
+    .search{
+      width:min(320px,42vw);display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:999px;
+      background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:.25s ease;
+    }
+    .search:focus-within{border-color:rgba(255,43,43,.35);box-shadow:0 0 0 4px rgba(255,43,43,.08)}
+    .search input{background:transparent;border:0;outline:none;color:#fff;width:100%}
+    .toggle{
+      width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);
+      display:grid;place-items:center;color:#fff;cursor:pointer;transition:.25s ease;
+    }
+    .toggle.active{background:radial-gradient(circle at 30% 30%, rgba(255,43,43,.8), rgba(255,43,43,.2));box-shadow:0 0 22px rgba(255,43,43,.38)}
+    .dropdown{position:relative}
+    .mega{
+      position:absolute;top:42px;left:50%;transform:translateX(-50%);min-width:420px;padding:16px;border-radius:22px;display:none;
+      background:rgba(10,10,10,.92);border:1px solid rgba(255,255,255,.09);box-shadow:var(--shadow);backdrop-filter:blur(20px);
+    }
+    .dropdown:hover .mega{display:grid}
+    .mega a{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);margin:6px 0}
+    .hero{padding:42px 0 20px;position:relative}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;min-height:78vh}
+    h1{
+      font-size:clamp(2.6rem,5vw,5.6rem);line-height:.95;margin:0 0 18px;letter-spacing:-.04em;
+    }
+    .lead{color:#d7d7d7;font-size:1.06rem;max-width:56ch;line-height:1.7}
+    .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0}
+    .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .badge{
+      padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:#eee;font-size:13px
+    }
+    .hero-visual{
+      position:relative;min-height:560px;display:grid;place-items:center;
+    }
+    .orb{
+      position:absolute;inset:8% 12%;background:radial-gradient(circle, rgba(255,43,43,.3), transparent 60%);
+      filter:blur(30px);animation:float 6s ease-in-out infinite;
+    }
+    @keyframes float{50%{transform:translateY(-14px)}}
+    .hero-card{
+      width:min(540px,100%);border-radius:32px;padding:18px;position:relative;overflow:hidden;
+    }
+    .hero-card::before{
+      content:"";position:absolute;inset:-1px;background:linear-gradient(135deg, rgba(255,43,43,.35), transparent 30%, rgba(255,255,255,.08));
+      opacity:.6;pointer-events:none;
+    }
+    .hero-card img{border-radius:24px;transform:translateZ(0);animation:levitate 5s ease-in-out infinite}
+    @keyframes levitate{50%{transform:translateY(-10px) rotate(-1deg)}}
+    .section{padding:54px 0}
+    .section h2{font-size:clamp(1.8rem,3vw,3rem);margin:0 0 8px}
+    .section p.sub{margin:0 0 20px;color:var(--muted)}
+    .grid{display:grid;gap:16px}
+    .trends{grid-template-columns:repeat(4,1fr)}
+    .card{
+      border-radius:24px;padding:14px;position:relative;overflow:hidden;transition:.25s ease;
+    }
+    .card:hover{transform:translateY(-5px);border-color:rgba(255,43,43,.35);box-shadow:0 0 0 1px rgba(255,43,43,.16), var(--shadow)}
+    .card img{border-radius:18px;aspect-ratio:1/1;object-fit:cover}
+    .tag{position:absolute;top:14px;left:14px;background:rgba(255,43,43,.9);padding:8px 10px;border-radius:999px;font-size:12px}
+    .mini{display:flex;justify-content:space-between;align-items:center;color:#cfcfcf;font-size:13px;margin-top:10px}
+    .products{grid-template-columns:repeat(5,1fr)}
+    .product .actions{display:flex;gap:10px;margin-top:12px}
+    .product h3{font-size:15px;min-height:42px;margin:10px 0 8px}
+    .price{display:flex;align-items:center;gap:10px}
+    .now{font-size:1.1rem;font-weight:800;color:#fff}
+    .old{color:#888;text-decoration:line-through;font-size:.9rem}
+    .rating{font-size:13px;color:#ffcb4d}
+    .pagination{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+    .page{
+      border-radius:14px;padding:10px 14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);cursor:pointer;color:#fff
+    }
+    .page.active{background:linear-gradient(135deg,var(--red),#b60d18);box-shadow:0 0 22px rgba(255,43,43,.2)}
+    .newsletter,.why,.testimonials,.proof{border-radius:32px;padding:26px}
+    .newsletter input{
+      width:100%;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:#fff;outline:none
+    }
+    .why-grid,.proof-grid,.social-grid{grid-template-columns:repeat(5,1fr)}
+    .iconcard{text-align:center;padding:20px;border-radius:22px}
+    .icon{
+      width:54px;height:54px;border-radius:18px;margin:0 auto 12px;display:grid;place-items:center;
+      background:radial-gradient(circle at 30% 30%, rgba(255,43,43,.85), rgba(255,43,43,.15));box-shadow:0 0 18px rgba(255,43,43,.22)
+    }
+    .reviews{grid-template-columns:repeat(3,1fr)}
+    .review{padding:20px;border-radius:24px}
+    .avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#ff4d4d,#500);margin-bottom:12px}
+    .footer{padding:24px 0 100px}
+    footer{
+      border-radius:28px;padding:24px;text-align:center
+    }
+    .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;color:#cfcfcf;font-size:14px;margin:14px 0}
+    .social{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:16px}
+    .mobile-nav{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:80;display:none;gap:10px;padding:10px;border-radius:24px;
+      background:rgba(10,10,10,.78);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.08)
+    }
+    .mobile-nav a{flex:1;text-align:center;padding:10px 8px;border-radius:16px;background:rgba(255,255,255,.03)}
+    .backtop,.chat{
+      position:fixed;right:16px;z-index:85;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.1);
+      background:rgba(10,10,10,.82);backdrop-filter:blur(16px);box-shadow:var(--shadow);cursor:pointer;color:#fff
+    }
+    .backtop{bottom:78px}
+    .chat{bottom:140px}
+    .reveal{opacity:0;transform:translateY(18px);transition:.7s ease}
+    .reveal.in{opacity:1;transform:none}
+    .skeleton{background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.08),rgba(255,255,255,.04));background-size:200% 100%;animation:sh 1.2s infinite}
+    @keyframes sh{to{background-position:-200% 0}}
+    .detail{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .detail .gallery{display:grid;gap:10px}
+    .thumbs{display:flex;gap:10px;flex-wrap:wrap}
+    .thumbs img{width:88px;height:88px;object-fit:cover;border-radius:16px;cursor:pointer;opacity:.8;border:1px solid transparent}
+    .thumbs img.active{opacity:1;border-color:rgba(255,43,43,.5)}
+    @media (max-width: 980px){
+      .hero-grid,.detail,.trends,.products,.reviews,.why-grid,.proof-grid,.social-grid{grid-template-columns:1fr 1fr}
+      nav{grid-template-columns:1fr;justify-items:center}
+      .navlinks{order:3}
+      .righttools{width:100%;justify-content:center;flex-wrap:wrap}
+    }
+    @media (max-width: 700px){
+      .hero-grid,.detail,.trends,.products,.reviews,.why-grid,.proof-grid,.social-grid{grid-template-columns:1fr}
+      .search{width:100%}
+      .topbar .inner{border-radius:18px}
+      .navwrap{top:62px}
+      .mobile-nav{display:flex}
+      .navlinks{display:none}
+      .backtop,.chat{right:12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="inner glass">
+        <div>🔥 Join Our Community For Exclusive Hot Deals</div>
+        <a class="btn pulse" href="#newsletter">Join Now</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="navwrap">
+    <div class="container">
+      <nav class="glass">
+        <a class="logo" href="#">
+          <span class="mark">⌬</span>
+          <span>Gadget Mama</span>
+        </a>
+        <div class="navlinks">
+          <a class="active" href="#">Home</a>
+          <a href="#trends">Hot Deals</a>
+          <a href="#products">Best Sales</a>
+          <a href="#products">All Products</a>
+          <div class="dropdown">
+            <button class="dropbtn" type="button">Categories</button>
+            <div class="mega glass">
+              <a href="#">Home &amp; Garden</a>
+              <a href="#">Home &amp; Kitchen</a>
+              <a href="#">Computer &amp; Accessories</a>
+              <a href="#">Men’s Clothing</a>
+              <a href="#">Women’s Clothing</a>
+              <a href="#">Gaming</a>
+              <a href="#">Smart Gadgets</a>
+              <a href="#">All Products</a>
+            </div>
+          </div>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="righttools">
+          <div class="search">
+            <span>⌕</span><input aria-label="Search products" placeholder="Search gadgets, deals..." />
+          </div>
+          <button class="toggle" id="darkToggle" aria-label="Dark mode toggle">◐</button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="reveal">
+          <h1>Discover Viral Smart Gadgets With Amazing Deals</h1>
+          <p class="lead">Trending AliExpress gadgets curated for smart shoppers worldwide.</p>
+          <div class="cta-row">
+            <a class="btn" href="#products">Shop Now</a>
+            <a class="btn secondary" href="#trends">Explore Deals</a>
+          </div>
+          <div class="badges">
+            <span class="badge">Secure Shopping</span>
+            <span class="badge">Worldwide Deals</span>
+            <span class="badge">Updated Daily</span>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="orb"></div>
+          <div class="hero-card glass">
+            <img data-ai="generate" data-slot="hero-gadget" data-prompt="Ultra-premium futuristic smart gadget hub scene with transparent smartwatch, RGB keyboard, earbuds, and holographic interface, dark black background, deep red neon glow, cinematic lighting, luxury SaaS aesthetics, Apple Tesla smoothness, high-end 3D product render" data-ar="3:2" src="https://cdn.landing-page.io/ai-landingpage/html-generate/b72d7896-d3a6-4ac9-b675-f1458f7de8bb/images/hero-gadget-a2d2c9ed7fb348219e1053514d8bfe9d.png" alt="Affiliate Gadget Hub visual">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trends" class="section container">
+      <h2>Live Trends</h2>
+      <p class="sub">Auto-updating futuristic picks with smooth fade transitions.</p>
+      <div class="grid trends" id="trendGrid">
+        <div class="card glass trendCard skeleton"></div>
+        <div class="card glass trendCard skeleton"></div>
+        <div class="card glass trendCard skeleton"></div>
+        <div class="card glass trendCard skeleton"></div>
+      </div>
+    </section>
+
+    <section id="products" class="section container">
+      <h2>All Products</h2>
+      <p class="sub">Premium gadget grid with pagination and conversion-focused cards.</p>
+      <div class="grid products" id="productGrid"></div>
+      <div class="pagination" id="pagination"></div>
+    </section>
+
+    <section class="section container detail reveal">
+      <div class="gallery glass">
+        <img id="detailMain" data-ai="generate" data-slot="detail-main" data-prompt="Premium futuristic product gallery image of a red-lit smart gadget with glassmorphism interface, dark black cinematic background, luxury tech aesthetic" data-ar="4:3" src="https://cdn.landing-page.io/ai-landingpage/html-generate/b72d7896-d3a6-4ac9-b675-f1458f7de8bb/images/detail-main-6ae7df1d9ed542e3bdc8051fa83744cb.png" alt="Product detail">
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <div class="glass" style="padding:22px;border-radius:28px">
+        <h2>Smart Gadget Pro X</h2>
+        <p class="sub">Affiliate link integration, stock status, specs, reviews, delivery info, and a highly highlighted buy button.</p>
+        <div class="badge" style="display:inline-block;margin-bottom:12px">In Stock · Fast Delivery</div>
+        <div class="price" style="margin:10px 0 16px"><span class="now">$79.00</span><span class="old">$119.00</span></div>
+        <div class="cta-row">
+          <a class="btn" href="#products">Buy Now</a>
+          <a class="btn secondary" href="#products">Add to Wishlist</a>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:18px">
+          <div class="card glass">Why buy this product: curated viral value, premium design, trusted affiliate selection.</div>
+          <div class="card glass">Specifications: wireless, AI enhanced, low-latency, red ambient LED, USB-C.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="newsletter" class="section container">
+      <div class="newsletter glass reveal">
+        <h2>Get Exclusive Gadget Deals Before Everyone Else</h2>
+        <p class="sub">Subscribe and receive trending gadgets, discounts and secret offers.</p>
+        <div class="cta-row" style="margin-bottom:12px">
+          <input type="email" placeholder="Enter your email address" aria-label="Email address">
+          <button class="btn" type="button">Subscribe</button>
+        </div>
+        <small style="color:#9d9d9d">No spam. Only smart deals.</small>
+      </div>
+    </section>
+
+    <section class="section container why reveal">
+      <h2>Why Choose Us</h2>
+      <p class="sub">Trust-first premium shopping experience.</p>
+      <div class="grid why-grid">
+        <div class="card glass iconcard"><div class="icon">✓</div>Trusted Products</div>
+        <div class="card glass iconcard"><div class="icon">◈</div>Curated Viral Gadgets</div>
+        <div class="card glass iconcard"><div class="icon">⟡</div>Best Deals Daily</div>
+        <div class="card glass iconcard"><div class="icon">↗</div>Safe Affiliate Shopping</div>
+        <div class="card glass iconcard"><div class="icon">⚡</div>Fast Updates</div>
+      </div>
+    </section>
+
+    <section class="section container testimonials reveal">
+      <h2>Customer Reviews</h2>
+      <div class="grid reviews">
+        <div class="card glass review"><div class="avatar"></div><strong>Ava</strong><div class="rating">★★★★★</div><p>Insanely polished store experience. The deals feel curated and premium.</p></div>
+        <div class="card glass review"><div class="avatar"></div><strong>Noah</strong><div class="rating">★★★★★</div><p>Beautiful dark UI and super easy to browse gadgets on mobile.</p></div>
+        <div class="card glass review"><div class="avatar"></div><strong>Mia</strong><div class="rating">★★★★★</div><p>Trustworthy layout, fast loading, and the product cards look expensive.</p></div>
+      </div>
+    </section>
+
+    <section class="section container proof reveal">
+      <h2>Social Proof</h2>
+      <p class="sub">Animated counters for conversion confidence.</p>
+      <div class="grid proof-grid">
+        <div class="card glass iconcard"><div class="icon">1.2K</div>Products Listed</div>
+        <div class="card glass iconcard"><div class="icon">85K</div>Happy Visitors</div>
+        <div class="card glass iconcard"><div class="icon">240</div>Daily Deals</div>
+        <div class="card glass iconcard"><div class="icon">32K</div>Community Members</div>
+        <div class="card glass iconcard"><div class="icon">24/7</div>Support AI</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <footer class="glass">
+      <a class="logo" href="#" style="justify-content:center;margin-bottom:10px"><span class="mark">⌬</span><span>Gadget Mama</span></a>
+      <div class="footer-links">
+        <a href="#">About Us</a><a href="#">Contact Us</a><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><a href="#">Affiliate Disclosure</a><a href="#">FAQ</a>
+      </div>
+      <div class="newsletter" style="padding:16px;margin:16px auto;max-width:680px">
+        <strong>Newsletter</strong>
+        <div class="cta-row" style="margin:12px 0 0">
+          <input type="email" placeholder="Email for premium drops">
+          <button class="btn" type="button">Join</button>
+        </div>
+      </div>
+      <div class="social">
+        <span>Facebook</span><span>Instagram</span><span>YouTube</span><span>Telegram</span>
+      </div>
+      <p style="color:#9a9a9a;margin:18px 0 0">© 2026 Gadget Mama. All rights reserved.</p>
+    </footer>
+  </footer>
+
+  <div class="mobile-nav glass">
+    <a href="#">Home</a><a href="#trends">Trends</a><a href="#products">Products</a><a href="#newsletter">Email</a>
+  </div>
+  <button class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <button class="chat" aria-label="AI chatbot support">✦</button>
+
+  <script>
+    const products = Array.from({length: 30}, (_, i) => ({
+      title: `Futuristic Gadget ${i+1}`,
+      price: (19 + i * 2).toFixed(2),
+      old: (29 + i * 3).toFixed(2),
+      rating: (4.6 + (i%4)*0.1).toFixed(1)
+    }));
+    let page = 1;
+    const grid = document.getElementById('productGrid');
+    const pag = document.getElementById('pagination');
+    function renderProducts(){
+      const perPage = page === 1 ? 10 : 20;
+      const start = page === 1 ? 0 : 10;
+      const items = products.slice(start, start + perPage);
+      grid.innerHTML = items.map((p, idx)=>`
+        <article class="card glass product reveal in" tabindex="0">
+          <img data-ai="generate" data-slot="prod-${start+idx}" data-prompt="Premium futuristic gadget product render, dark black background, deep red neon highlights, luxury ecommerce style, high-end studio lighting, glassmorphism tech aesthetic" data-ar="1:1" src="https://cdn.landing-page.io/ai-landingpage/html-generate/b72d7896-d3a6-4ac9-b675-f1458f7de8bb/images/prod--start-idx-4186e6a79374434eb0736f43bbcc4321.png" alt="${p.title}" loading="lazy">
+          <span class="tag">-${20 + (idx%5)*5}%</span>
+          <h3>${p.title}</h3>
+          <div class="rating">★★★★★ <span style="color:#a8a8a8">(${p.rating})</span></div>
+          <div class="price"><span class="now">$${p.price}</span><span class="old">$${p.old}</span></div>
+          <div class="actions">
+            <a class="btn secondary" href="#detail">Quick View</a>
+            <a class="btn" href="#detail">Buy Now</a>
+          </div>
+        </article>
+      `).join('');
+      const totalPages = 2;
+      pag.innerHTML = `<button class="page" ${page===1?'disabled':''} onclick="setPage(${page-1})">Previous</button>` +
+        Array.from({length:totalPages},(_,i)=>`<button class="page ${page===i+1?'active':''}" onclick="setPage(${i+1})">${i+1}</button>`).join('') +
+        `<button class="page" ${page===2?'disabled':''} onclick="setPage(${page+1})">Next</button>`;
+    }
+    window.setPage = n => { if(n<1||n>2)return; page=n; renderProducts(); window.scrollTo({top:document.getElementById('products').offsetTop-120,behavior:'smooth'}); };
+    renderProducts();
+
+    const trends = [
+      'Futuristic smartwatch with red glow',
+      'Transparent RGB gaming keyboard',
+      'AI earbuds in luxury dark studio',
+      'Holographic smart desk gadget'
+    ];
+    const trendGrid = document.getElementById('trendGrid');
+    let ti = 0;
+    function renderTrends(){
+      trendGrid.innerHTML = Array.from({length:4},(_,i)=>`
+        <div class="card glass trendCard reveal in">
+          <img data-ai="generate" data-slot="trend-${i}-${ti}" data-prompt="${trends[(ti+i)%trends.length]}, dark black and deep red premium neon styling, cinematic affiliate ecommerce ad, ultra futuristic, glossy reflections" data-ar="1:1" src="https://cdn.landing-page.io/ai-landingpage/html-generate/b72d7896-d3a6-4ac9-b675-f1458f7de8bb/images/trend--i---ti-895490ff94f741109f8cc7abb5c69aad.png" alt="Trending gadget ${i+1}" loading="lazy">
+          <span class="tag">Trending</span>
+          <div class="mini"><span>Live stats</span><button class="btn secondary" style="padding:8px 12px">View</button></div>
+        </div>
+      `).join('');
+      ti++;
+    }
+    renderTrends(); setInterval(renderTrends, 4200);
+
+    const thumbs = document.getElementById('thumbs');
+    const galleryImgs = [
+      'Premium futuristic product angle one',
+      'Premium futuristic product angle two',
+      'Premium futuristic product angle three'
+    ];
+    thumbs.innerHTML = galleryImgs.map((t,i)=>`<img class="${i===0?'active':''}" data-ai="generate" data-slot="thumb-${i}" data-prompt="${t}, dark red glow, glassmorphism, ultra premium gadget photography" data-ar="1:1" src="https://cdn.landing-page.io/ai-landingpage/html-generate/b72d7896-d3a6-4ac9-b675-f1458f7de8bb/images/thumb--i-2d2e3464a8c0419084110596cf7d64ea.png" alt="Gallery thumb ${i+1}">`).join('');
+    thumbs.addEventListener('click', e => {
+      if(e.target.tagName==='IMG'){ [...thumbs.children].forEach(x=>x.classList.remove('active')); e.target.classList.add('active'); }
+    });
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add('in'); });
+    }, {threshold:.14});
+    revealEls.forEach(el=>io.observe(el));
+
+    document.getElementById('darkToggle').addEventListener('click', e=>e.currentTarget.classList.toggle('active'));
+  </script>
+</body>
+</html>
